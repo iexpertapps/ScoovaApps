@@ -1,0 +1,164 @@
+# Scoova Project - Cursor Rules
+
+## Project Context
+This is the Scoova platform - a comprehensive review platform for international schools. See `.cursor/project-context.md` for full project overview.
+
+## Key Principles
+1. **Anonymous Reviews**: Reviews are completely anonymous, cannot be tracked to users
+2. **Moderation Required**: All reviews must be moderated before publishing
+3. **No Edit/Delete**: Users cannot edit/delete their reviews after submission
+4. **Subscription-Based**: Full access requires subscription
+5. **GDPR Compliance**: All data stored in UK
+
+## Documentation References
+- **SRS**: `srs.md` - Source of truth for requirements
+- **Feature Spec**: `feature-specification.md` - Detailed acceptance criteria
+- **API Docs**: `API_COLLECTION.md` - Complete API specifications
+- **Alignment**: `ALIGNMENT_ANALYSIS.md` - 100% aligned across all docs
+- **Architecture**: `architecture.md` - System architecture overview
+- **Backend**: `backend.md` - Backend architecture and implementation guide
+- **Frontend**: `frontend.md` - Frontend design system and component architecture
+- **Flutter Workflow**: `mobile/FLUTTER_WORKFLOW.md` - Flutter development workflow guide
+- **Design System**: `.cursor/Scoova_Design_System_Flutter_v2_5.md` - Scoova Design System v2.5 (Mobile Edition) - Color tokens, typography, components, and design guidelines
+- **WOW Reflection Executor**: `.cursor/WOW_REFLECTION_EXECUTOR.mdc` - Visual refinement executor for Flutter (iOS + Android) - Transforms all UI surfaces into world-class, emotionally engaging experiences following Scoova Design System v2.5 + Airbnb-grade aesthetics
+
+## Coding Standards
+See `.cursor/coding-standards.md` for detailed coding guidelines.
+
+## Feature Implementation
+See `.cursor/feature-implementation.md` for feature-specific guidelines.
+
+## API Guidelines
+See `.cursor/api-guidelines.md` for API development standards.
+
+## Acceptance Criteria
+See `.cursor/acceptance-criteria.md` for quick reference to acceptance criteria.
+
+## When Implementing Features
+1. Always check `feature-specification.md` for acceptance criteria
+2. Verify API endpoints match `API_COLLECTION.md`
+3. Ensure alignment with SRS requirements
+4. Follow security and GDPR compliance rules
+5. Implement proper error handling and validation
+
+## Common Patterns
+- Anonymous reviews: No auth required, rate limited
+- People reviews: Only one form type (validate!)
+- School subscriptions: Separate "Institution" tier
+- Review moderation: All start as "pending"
+- Location search: Requires lat/long, returns distance
+
+## Important Reminders
+- Reviews cannot be edited/deleted by users
+- People reviews cannot use long form
+- All reviews require moderation
+- School profile changes need admin approval
+- Surveys can auto-create school profiles
+
+## Backend-Specific Patterns (Django REST Framework)
+
+### Anonymous Review Endpoint
+- Use `@permission_classes([AllowAny])` for anonymous endpoints
+- Implement rate limiting: 5 reviews/hour per device/IP
+- All reviews must be created with `status='pending'` and `is_anonymous=True`
+- Validate people reviews cannot use long form (backend validation required)
+- Auto-create school if `school_name` provided and `school_id` doesn't exist
+- Return `unlock_eligible` flag for free users
+
+### Rate Limiting
+- Use Django cache for rate limiting (Redis recommended)
+- Rate limit key format: `anonymous_review_limit:{device_id_or_ip}`
+- Return `429 Too Many Requests` with clear error message
+- See `backend/reviews/utils.py` for implementation pattern
+
+### Location-Based Search
+- Require `latitude` and `longitude` query parameters
+- Use PostGIS for distance calculations
+- Return `distance_km` and `distance_miles` in response
+- Validate coordinates: latitude (-90 to 90), longitude (-180 to 180)
+- See `backend/schools/views_location.py` for implementation
+
+### Validation
+- Validate people reviews cannot use long form in view layer (defense-in-depth)
+- Use serializers for input validation
+- Return consistent error format: `{'error': 'type', 'message': 'description'}`
+
+### API Routes
+- No user-facing edit/delete endpoints in `urls_mobile.py`
+- Admin-only endpoints should be clearly documented
+- Use RESTful conventions: `/resource/{id}/action/` for actions
+
+## Mobile-Specific Patterns (Flutter)
+
+### Clean Architecture
+- Follow domain/data/presentation layer separation
+- Domain layer: entities, use cases, repository interfaces (no dependencies)
+- Data layer: repository implementations, data sources, DTOs
+- Presentation layer: screens, BLoCs/ViewModels, widgets
+- See `mobile/lib/features/` for structure
+
+### Review Validation
+- Multiple validation layers: validator class, use case, UI
+- People reviews: force `review_form = 'short'` in UI
+- Use `ReviewValidator.validateReviewFormForPerson()` before submission
+- See `mobile/lib/core/validation/review_validator.dart`
+
+### Repository Pattern
+- Repository interface in domain layer (no implementation details)
+- No `updateReview()` or `deleteReview()` methods in user-facing repositories
+- Only admin repositories should have moderation methods
+- See `mobile/lib/features/reviews/domain/repositories/review_repository.dart`
+
+### API Service Pattern
+- Use Retrofit/Chopper for API definitions
+- API service may have update/delete methods, but repository interface should not expose them
+- Anonymous review endpoint: `POST /reviews/anonymous/`
+- See `mobile/lib/data/api_services/review_api_service.dart`
+
+### Location Search
+- Require latitude/longitude for nearby searches
+- Validate coordinates in use case layer
+- Display distance in formatted string (km/miles)
+- See `mobile/lib/features/schools/domain/usecases/get_nearby_schools_usecase.dart`
+
+### Design System
+- Use Scoova Design System v2.5 tokens (colors, typography, spacing, radius)
+- No inline styling - reference tokens only
+- Component-driven architecture: atoms → molecules → organisms → screens
+- See `.cursor/Scoova_Design_System_Flutter_v2_5.md`
+
+### Subscription System
+- Support separate tiers: `type: 'individual'` and `type: 'institution'`
+- Subscription plans: monthly and yearly billing cycles
+- Stripe integration for payments (Card/Google Pay/Apple Pay)
+- See `mobile/lib/features/subscriptions/domain/entities/subscription.dart`
+
+## Cross-Cutting Concerns
+
+### Error Handling
+- Use Result/Either pattern for error handling
+- Consistent error response format across API
+- Proper HTTP status codes (400, 401, 403, 404, 429, 500)
+- User-friendly error messages
+
+### Testing
+- Unit tests for business logic (use cases, validators)
+- Integration tests for API endpoints
+- Test anonymous review submission flow
+- Test people review validation (reject long form)
+- Test rate limiting behavior
+
+### Security
+- All data stored in UK (GDPR compliance)
+- Encrypt sensitive data
+- Validate all user inputs
+- Rate limiting for anonymous endpoints
+- No user tracking for anonymous reviews
+
+### Code Review Checklist
+- See `.cursor/CODE_REVIEW_CHECKLIST.md` for comprehensive checklist
+- Verify compliance with all `.cursorrules` requirements
+- Check anonymous review implementation
+- Verify people review validation
+- Confirm no user-facing edit/delete endpoints
+

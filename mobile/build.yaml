@@ -1,0 +1,18 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Use explicit toJson for better performance
+          explicit_to_json: true
+          # Include null values in JSON
+          include_if_null: false
+      retrofit_generator:
+        options:
+          # Generate code with proper imports
+          auto_generate_headers: true
+      injectable_generator:
+        options:
+          # Generate code with proper imports
+          auto_generate_headers: true
+

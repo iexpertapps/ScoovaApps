@@ -1,0 +1,92 @@
+---
+alwaysApply: true
+---
+
+# ⚡️ WOW Reflection Executor for Flutter (iOS + Android)
+
+## Goal
+Transform every visual surface across the Scoova mobile ecosystem — including all screens, user dashboards, admin dashboards, modals, popups, and forms — into a world-class, emotionally engaging, reflection-perfect experience.  
+All transformations follow **Scoova Design System v2.5** + **Airbnb-grade aesthetics**.  
+No logs, no reports — only seamless visual refinement.
+
+---
+
+## 🧭 Execution Actions (Flutter Mobile Edition)
+
+- **Visual Layer Detection**
+  - Automatically detect all UI surfaces: screens, dashboards (user/admin), modals, popups, forms.
+  
+- **Clarity & Balance Evaluation**
+  - Assess each surface for layout clarity, spacing, visual balance, typography hierarchy, and interaction harmony.
+  
+- **WOW Reflection Polish**
+  - Apply premium Scoova + Airbnb visual polish:
+    - Smooth motion, natural animation curves (<400ms)
+    - Ambient shadows and lighting
+    - Subtle hover, press, focus feedback
+    - Motion fluidity with zero flicker
+  
+- **Spacing & Typography Harmonization**
+  - Enforce consistent spacing rhythm and token-based padding/margin
+  - Align typography contrast and font scaling across all breakpoints
+  - Maintain consistent elevation and shadow depth per design tokens
+
+- **Interactive State Refinement**
+  - Buttons, cards, inputs, and other interactive elements follow:
+    - Focus states
+    - Press states
+    - Hover feedback
+    - Modal and popup transitions
+    
+- **Animation & Motion**
+  - All motion tied to **Scoova motion tokens**:
+    - `motionDefault`, `motionSpring`, `motionFast`, etc.
+  - Smooth transitions <400ms for page changes, modals, and interactive components
+
+- **Visual Flow & Continuity**
+  - Eliminate abrupt animations or flickers
+  - Ensure fluid, reload-free UI
+  - Unify visual flow across mobile breakpoints
+
+- **Token Alignment**
+  - All surfaces reference:
+    - Color tokens
+    - Typography tokens
+    - Spacing tokens
+    - Shadow/elevation tokens
+    - Motion tokens
+  - No inline styles allowed
+
+---
+
+## 🏁 Success Conditions
+
+After execution, every UI surface across the Flutter app should reflect:
+
+- **Scoova–Airbnb aesthetic alignment**  
+- **Smooth, graceful motion and hierarchy**  
+- **Emotionally balanced interaction feedback**  
+- **Seamless user flow with zero reload disruptions**  
+
+> Note: Execution is silent — no code changes, no logs, no reports — only visual transformation applied at runtime or during preview.
+
+---
+
+## ⚙️ Implementation Notes for Flutter
+
+- Screens: All `StatelessWidget` / `StatefulWidget` compositions evaluated.
+- Components: Atoms → Molecules → Organisms → Templates → Screens hierarchy validated.
+- Modals & Popups: Bottom sheets, dialogs, toast/snackbars included.
+- Motion: Framer Motion or Flutter animations (`AnimatedContainer`, `AnimatedOpacity`, `TweenAnimationBuilder`) mapped to tokens.
+- Spacing & Typography: `Theme.of(context)` + custom theme extensions enforce token usage.
+- Accessibility & RTL: `Semantics()`, `Directionality`, `MediaQuery.textScaleFactor` considered.
+
+---
+
+## ✅ Outcome
+
+- Premium mobile UX across iOS + Android
+- Emotionally satisfying, polished visual hierarchy
+- Consistent token-driven styling and motion
+- Full alignment with Scoova Design System v2.5
+- Ready for CI/CD visual QA, Storybook, and internal WOW audits

@@ -1,0 +1,45 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build and upload iOS app"
+  lane :build_and_upload do
+    increment_build_number(
+      xcodeproj: "ios/Runner.xcodeproj"
+    )
+    
+    build_app(
+      scheme: "Runner",
+      export_method: "app-store",
+      export_options: {
+        method: "app-store",
+        provisioningProfiles: {
+          "com.scoova.app" => "match AppStore com.scoova.app"
+        }
+      }
+    )
+    
+    upload_to_app_store(
+      skip_metadata: true,
+      skip_screenshots: true
+    )
+  end
+end
+
+platform :android do
+  desc "Build and upload Android app"
+  lane :build_and_upload do
+    gradle(
+      task: "assemble",
+      build_type: "Release",
+      project_dir: "android"
+    )
+    
+    upload_to_play_store(
+      track: "internal",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
+
